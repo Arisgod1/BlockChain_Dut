@@ -4,12 +4,14 @@ id: team-collaboration-basics
 title: 和伙伴一起协作
 summary: Git 协作中最值得养成的几条习惯：分支命名、PR 标题、PR 描述、冲突处理、内容与工程 PR 分流。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi
 tags:
   - 协作
   - 代码审查
+  - Git
 publishedAt: 2026-09-04
 updatedAt: 2026-09-04
 cover: null

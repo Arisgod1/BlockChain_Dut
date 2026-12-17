@@ -4,10 +4,15 @@ id: backend-frameworks-meeting
 title: 第六次例会：后端框架
 summary: 蔡瑞含主讲后端框架及开发，介绍 API、前后端分离、RESTful 与 FastAPI 等概念。
 type: meeting
+category: 后端
 status: published
 authors: [cai-ruihan]
 speakers: [cai-ruihan]
-tags: [例会, 后端, API, RESTful, FastAPI]
+tags:
+  - API
+  - RESTful
+  - FastAPI
+  - 后端框架
 heldAt: 2025-11-30T18:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

@@ -4,9 +4,13 @@ id: go-getting-started
 title: Go 入门
 summary: 从安装、模块初始化、基础语法到第一个 HTTP 服务，建立可继续学习 Go 后端开发的最小路径。
 type: track
+category: 后端
 status: published
 authors: [ma-yuhao]
-tags: [Go, 后端, 入门, HTTP]
+tags:
+  - Go
+  - 入门
+  - HTTP
 publishedAt: 2026-07-18
 updatedAt: 2026-07-18
 cover: null

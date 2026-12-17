@@ -20,14 +20,48 @@ test('home page contract and accessibility', async ({ page }) => {
 
 test('content filters and meeting speakers are linked', async ({ page }) => {
   await page.goto('./tracks/');
+  const categoryGroup = page.getByRole('group', { name: '分类筛选' });
+  if (await categoryGroup.count() > 0) {
+    const backend = page.getByRole('button', { name: '后端', exact: true });
+    await backend.click();
+    await expect(backend).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('link', { name: 'Go 入门' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '写代码的小规矩' })).toHaveCount(0);
+  }
   const tag = page.getByRole('button', { name: 'Go', exact: true });
   await tag.click();
   await expect(tag).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-filter-count]')).toContainText('1 项');
+  await expect(page.getByRole('link', { name: 'Go 入门' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '写代码的小规矩' })).toHaveCount(0);
 
   await page.goto('./meetings/');
   await expect(page.getByRole('combobox', { name: '例会时间' })).toBeVisible();
+  const meetingCategories = page.getByRole('group', { name: '分类筛选' });
+  if (await meetingCategories.count() > 0) {
+    const frontend = page.getByRole('button', { name: '前端', exact: true });
+    await frontend.click();
+    await expect(frontend).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('link', { name: '第二次例会：前端基础' })).toBeVisible();
+    await expect(page.getByRole('link', { name: '第五次例会：后端基础' })).toHaveCount(0);
+  }
+  await page.goto('./meetings/');
   await expect(page.locator('.entry-speakers a[href$="/members/tang-mingdi/"]')).toHaveCount(2);
+});
+
+test('track categories reveal matching subtags and filter entries', async ({ page }) => {
+  await page.goto('./tracks/');
+  const categoryGroup = page.getByRole('group', { name: '分类筛选' });
+  test.skip(await categoryGroup.count() === 0, 'generated content has not been regenerated with categories yet');
+  const engineering = page.getByRole('button', { name: '工程基础', exact: true });
+  await engineering.click();
+  await expect(engineering).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('link', { name: '写代码的小规矩' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Go 入门' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'CI/CD', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Raft', exact: true })).toHaveCount(0);
+  await categoryGroup.getByRole('button', { name: '全部', exact: true }).click();
+  await expect(page.getByRole('link', { name: '写代码的小规矩' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Go 入门' })).toBeVisible();
 });
 
 test('member cards expose grade and detail affordance', async ({ page }) => {

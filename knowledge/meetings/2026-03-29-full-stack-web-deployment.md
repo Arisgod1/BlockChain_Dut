@@ -4,10 +4,14 @@ id: full-stack-web-deployment
 title: 全栈串联：从零部署完整 Web 应用
 summary: 王毅达主讲一次完整 Web 应用从前后端串联到部署运行的基本流程。
 type: meeting
+category: 后端
 status: published
 authors: [wang-yida]
 speakers: [wang-yida]
-tags: [例会, 全栈, Web, 部署]
+tags:
+  - 全栈
+  - Web
+  - 部署
 heldAt: 2026-03-29T15:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

@@ -4,10 +4,15 @@ id: frontend-fundamentals-meeting
 title: 第二次例会：前端基础
 summary: 包昀烨主讲 HTML、CSS 与 JavaScript 前端基础，介绍页面结构、样式和交互的基本概念。
 type: meeting
+category: 前端
 status: published
 authors: [bao-yunye]
 speakers: [bao-yunye]
-tags: [例会, 前端, HTML, CSS, JavaScript]
+tags:
+  - HTML
+  - CSS
+  - JavaScript
+  - 前端基础
 heldAt: 2025-10-19T19:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

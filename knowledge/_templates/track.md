@@ -4,6 +4,7 @@ id: replace-with-stable-id
 title: 请填写方向名称
 summary: 请用一到两句话说明该方向解决的问题和适合的读者。
 type: track
+category: replace-with-category
 status: draft
 authors:
   - member-public-id

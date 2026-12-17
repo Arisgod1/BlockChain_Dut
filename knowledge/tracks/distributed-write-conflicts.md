@@ -4,9 +4,13 @@ id: distributed-write-conflicts
 title: "分布式写冲突：原理、类型与解决方案全解析"
 summary: "分布式写冲突直接威胁数据一致性，可能导致业务逻辑错误、系统状态混乱，是分布式存储、分布式数据库设计中的核心难点之一。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["分布式系统", "一致性", "并发"]
+tags:
+  - 分布式系统
+  - 一致性
+  - 并发
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -208,4 +212,4 @@ references:
 
 ## 作者
 
-张鸿昊。本文来源于 DistributedSystem-Notes 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文来源于 DistributedSystem-Notes 学习笔记。

@@ -1,6 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+export { contentCategories } from '../../../packages/site-maintainer/src/schema/content';
 
 export type KnowledgeEntry = CollectionEntry<'generated'>;
+
+export function entryCategory(entry: KnowledgeEntry) {
+  return entry.data.type === 'track' || entry.data.type === 'meeting' ? entry.data.category ?? '' : '';
+}
 
 export async function publicEntries() {
   return (await getCollection('generated')).filter((entry) => entry.data.status !== 'draft').sort((a, b) => publicDate(b).getTime() - publicDate(a).getTime());

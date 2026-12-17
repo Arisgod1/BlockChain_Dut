@@ -4,10 +4,13 @@ id: deep-learning-introduction
 title: 深度学习入门
 summary: 邓亦明主讲深度学习的入门概念，为后续神经网络与计算机视觉内容建立基础。
 type: meeting
+category: 深度学习
 status: published
 authors: [deng-yiming]
 speakers: [deng-yiming]
-tags: [例会, 深度学习, 入门]
+tags:
+  - 入门
+  - 基础概念
 heldAt: 2026-04-12T16:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

@@ -4,6 +4,7 @@ id: engineering-doc-knowledge
 title: 写一份耐看的文档
 summary: 写笔记的命名、组织、引用与归档规范，把日记式笔记升级成可检索知识库。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi
