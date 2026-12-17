@@ -1,9 +1,9 @@
 # Site update report
 
-Source commit: `33eb85de2c30f8c0b1d689b5bbc12f0a37ab5ac4`
+Source commit: `2114e417c33b80209b7d98de72c8c5ba1597bc02`
 Generator: `1.0.0`
 
-- Added: godot-core-concepts
+- Added: none
 - Changed: none
 - Deleted: none
 
