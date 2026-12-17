@@ -4,13 +4,14 @@ id: godot-core-concepts
 title: Godot 开发核心概念速览：节点、场景、脚本、信号与常见术语释疑
 summary: 面向初入手 Godot 的开发者的核心概念讲解，解释节点与场景树、场景实例化、脚本绑定、信号、Autoload、状态机、压力测试与性能调优等常见术语，并给出官方文档入口。
 type: track
+category: 游戏客户端
 status: published
 authors:
   - wang-yida
 tags:
-  - 游戏开发
   - Godot
   - GDScript
+  - 游戏引擎
   - 入门
 publishedAt: 2026-09-03
 updatedAt: 2026-09-03
@@ -292,4 +293,4 @@ Godot 的核心心智模型可以浓缩为一句话：**用场景组织的节点
 
 ## 作者
 
-本文由 @wang-yida 维护，内容基于 Godot 4 官方文档与个人 GDScript/Godot 开发实践整理；概念性描述以官方文档为准，引用入口见文末 references。
+本文由 [王毅达](/members/wang-yida/)（@wang-yida） 维护，内容基于 Godot 4 官方文档与个人 GDScript/Godot 开发实践整理；概念性描述以官方文档为准，引用入口见文末 references。

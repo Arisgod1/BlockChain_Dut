@@ -4,10 +4,14 @@ id: rag-system-development
 title: RAG 系统开发
 summary: 司辰飞主讲 RAG 系统开发，围绕检索增强生成系统的组成与实践展开。
 type: meeting
+category: Agent 开发
 status: published
 authors: [si-chenfei]
 speakers: [si-chenfei]
-tags: [例会, RAG, LLM, 系统开发]
+tags:
+  - RAG
+  - LLM
+  - 系统开发
 heldAt: 2026-05-10T16:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

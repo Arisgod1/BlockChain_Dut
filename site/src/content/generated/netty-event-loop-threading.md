@@ -4,9 +4,13 @@ id: netty-event-loop-threading
 title: "Netty 线程模型与并发安全设计总结"
 summary: "Netty 的核心设计哲学：通过线程绑定消除并发，而非通过锁协调并发。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["Java", "Netty", "并发"]
+tags:
+  - Java
+  - Netty
+  - 并发
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -536,4 +540,4 @@ Netty 的模型可以看作是 Node.js 单线程事件循环的多实例版本�
 
 ## 作者
 
-张鸿昊。本文来源于 RaftByJava 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文来源于 RaftByJava 学习笔记。

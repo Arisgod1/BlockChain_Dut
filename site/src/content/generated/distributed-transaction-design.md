@@ -4,9 +4,13 @@ id: distributed-transaction-design
 title: "分布式事务"
 summary: "在微服务架构下，原本在一个服务内闭环的简单操作变成了需要多个不同服务协作完成的复杂操作。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["分布式系统", "数据库", "分布式事务"]
+tags:
+  - 分布式系统
+  - 数据库
+  - 分布式事务
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -305,4 +309,4 @@ TCC模式下，Cancel先于Try到达时如果处理不当，Try操作预留的�
 
 ## 作者
 
-张鸿昊。本文摘自 DistributedPaperLearnNotes 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文摘自 DistributedPaperLearnNotes 学习笔记。

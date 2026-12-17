@@ -4,10 +4,14 @@ id: backend-fundamentals-meeting
 title: 第五次例会：后端基础
 summary: 任诚达主讲后端语言与基础 Web 概念，介绍 Java、Python 和会话机制等内容。
 type: meeting
+category: 后端
 status: published
 authors: [ren-chengda]
 speakers: [ren-chengda]
-tags: [例会, 后端, Java, Python, Web]
+tags:
+  - Java
+  - Python
+  - Web 基础
 heldAt: 2025-11-16T13:00:00+08:00
 updatedAt: 2026-07-18
 cover: null
