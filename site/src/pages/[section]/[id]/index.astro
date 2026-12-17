@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryList from '../../../components/EntryList.astro';
 import { dateText, entryCategory, entryPath, labels, paths, publicDate, referenceKindLabels, withBase } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -10,14 +11,30 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const allEntries = await getCollection('generated');
-const memberById = new Map(allEntries.filter((item) => item.data.type === 'member' && item.data.status !== 'draft').map((item) => [item.data.id, item]));
+const publicEntries = allEntries.filter((item) => item.data.status !== 'draft');
+const publicMembers = publicEntries.filter((item) => item.data.type === 'member');
+const memberById = new Map(publicMembers.map((item) => [item.data.id, item]));
+const memberId = entry.data.type === 'member' ? entry.data.id : '';
+const byDateDesc = (a: (typeof publicEntries)[number], b: (typeof publicEntries)[number]) => publicDate(b).getTime() - publicDate(a).getTime();
+const memberMeetings = memberId ? publicEntries.filter((item) => item.data.type === 'meeting' && item.data.speakers.includes(memberId)).sort(byDateDesc) : [];
+const memberTracks = memberId ? publicEntries.filter((item) => item.data.type === 'track' && item.data.authors.includes(memberId)).sort(byDateDesc) : [];
 const referenceHref = (url: string) => url.startsWith('/') ? withBase(url) : url;
 ---
 <BaseLayout title={`${entry.data.title}｜区块链组知识库`} description={entry.data.summary}>
   <article class="article-shell" data-pagefind-body>
     <header class="article-header">
       <div class="article-meta">{entryCategory(entry) && <span>{entryCategory(entry)}</span>}<span>{labels[entry.data.type]}</span><time datetime={publicDate(entry).toISOString()}>{entry.data.type === 'meeting' ? '例会时间' : entry.data.type === 'project' ? '创建于' : '发布于'} {dateText(publicDate(entry))}</time><span>更新于 {dateText(entry.data.updatedAt)}</span>{entry.data.status === 'archived' && <span class="status archived">已归档</span>}</div>
-      <h1 data-pagefind-meta="title">{entry.data.title}</h1><p>{entry.data.summary}</p>
+      {entry.data.type === 'member' ? (
+        <div class="member-detail-head">
+          <img class="member-detail-avatar" src={entry.data.avatarUrl} alt={`${entry.data.title}的头像`} width="128" height="128" referrerpolicy="no-referrer" />
+          <div class="member-detail-intro">
+            <h1 data-pagefind-meta="title">{entry.data.title}</h1>
+            <p>{entry.data.summary}</p>
+          </div>
+        </div>
+      ) : (
+        <><h1 data-pagefind-meta="title">{entry.data.title}</h1><p>{entry.data.summary}</p></>
+      )}
       <div class="tag-row">{entry.data.tags.map((tag) => <span>{tag}</span>)}</div>
       {entry.data.type === 'meeting' && <div class="detail-links"><strong>主讲人</strong>{entry.data.speakers.map((id) => memberById.get(id)).filter(Boolean).map((member) => <a href={entryPath(member!)}>{member!.data.title}</a>)}</div>}
       {entry.data.type === 'member' && <div class="member-detail-meta"><span><strong>入学时间</strong>{entry.data.grade} 级</span><span><strong>联系方式</strong>{entry.data.contacts.length ? entry.data.contacts.map((contact) => contact.url ? <a href={contact.url}>{contact.label} · {contact.value}</a> : <span>{contact.label} · {contact.value}</span>) : '暂未公开'}</span></div>}
@@ -32,5 +49,14 @@ const referenceHref = (url: string) => url.startsWith('/') ? withBase(url) : url
         </section>}
       </div>
     </div>
+    {entry.data.type === 'member' && (memberMeetings.length > 0 || memberTracks.length > 0) && (
+      <section class="member-related" aria-labelledby="member-related-title">
+        <div class="section-heading"><h2 id="member-related-title">例会与技术指导</h2></div>
+        <div class="member-related-grid">
+          {memberMeetings.length > 0 && <div><h3>例会</h3><EntryList entries={memberMeetings} members={publicMembers} /></div>}
+          {memberTracks.length > 0 && <div><h3>技术指导</h3><EntryList entries={memberTracks} /></div>}
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>

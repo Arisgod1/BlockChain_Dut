@@ -90,6 +90,35 @@ test('member cards expose grade and detail affordance', async ({ page }) => {
   await expect(page.getByRole('link', { name: '查看王明富的成员资料' })).toBeVisible();
 });
 
+test('member detail shows the avatar', async ({ page }) => {
+  await page.goto('./members/zhang-honghao/');
+  const avatar = page.getByRole('img', { name: '张鸿昊的头像' });
+  await expect(avatar).toBeVisible();
+  await expect(avatar).toHaveAttribute('src', /^https:\/\/avatars\.githubusercontent\.com\//);
+  const box = await avatar.boundingBox();
+  expect(box).not.toBeNull();
+  expect(Math.abs(box!.width - box!.height)).toBeLessThan(2);
+  const headingBox = await page.getByRole('heading', { level: 1, name: '张鸿昊' }).boundingBox();
+  expect(headingBox).not.toBeNull();
+  expect(box!.x + box!.width).toBeLessThanOrEqual(headingBox!.x);
+  expect(Math.abs(box!.y - headingBox!.y)).toBeLessThanOrEqual(1);
+  const summaryBox = await page.locator('.member-detail-intro p').boundingBox();
+  expect(summaryBox).not.toBeNull();
+  expect(Math.abs(box!.y + box!.height - (summaryBox!.y + summaryBox!.height))).toBeLessThanOrEqual(1);
+});
+
+test('member detail links to their meetings and tracks', async ({ page }) => {
+  await page.goto('./members/zhang-honghao/');
+  const related = page.locator('.member-related');
+  await expect(related.getByRole('heading', { level: 2, name: '例会与技术指导' })).toBeVisible();
+  await expect(related.locator('a[href$="/meetings/cloud-native-containers-meeting/"]')).toBeVisible();
+  await expect(related.locator('a[href$="/tracks/caffeine-window-tinylfu/"]')).toBeVisible();
+
+  await page.goto('./members/bao-yunye/');
+  await expect(page.locator('.member-related a[href$="/meetings/frontend-fundamentals-meeting/"]')).toBeVisible();
+  await expect(page.locator('.member-related h3', { hasText: '技术指导' })).toHaveCount(0);
+});
+
 test('meeting search and time ordering work together', async ({ page }) => {
   await page.goto('./meetings/');
   const search = page.getByRole('searchbox', { name: '例会搜索' });
