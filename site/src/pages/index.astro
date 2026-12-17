@@ -15,7 +15,10 @@ const tracks = entries.filter((entry) => entry.data.type === 'track');
       <h1>BlockChain_DUT核心知识库</h1>
       <p>这里汇集大连理工大学区块链组公开的技术指导、例会记录、项目与成员信息。</p>
       <p>内容由成员通过统一文档+skill维护。</p>
-      <a class="primary-action" href={withBase('tracks/')}>浏览技术指导 <span aria-hidden="true">→</span></a>
+      <div class="desk-actions">
+        <a class="primary-action" href={withBase('tracks/')}>浏览技术指导 <span aria-hidden="true">→</span></a>
+        <a class="secondary-action" href={withBase('projects/blockchain-dut-knowledge-base/')}>知识库介绍 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="desk-status" aria-label="知识库当前状态">
       <div><span>公开内容</span><strong>{entries.length}</strong></div>
