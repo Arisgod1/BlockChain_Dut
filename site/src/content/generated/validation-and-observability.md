@@ -4,6 +4,7 @@ id: validation-and-observability
 title: 怎么知道自己的改动真的能用
 summary: 提交前本地验证、合入前 CI/CD、上线后可观测性，三段式验证管线实践。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi

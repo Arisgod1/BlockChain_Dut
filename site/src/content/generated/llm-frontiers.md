@@ -4,10 +4,14 @@ id: llm-frontiers
 title: LLM 与前沿领域
 summary: 刘静雯主讲大语言模型与相关前沿领域，介绍当前可继续探索的技术方向。
 type: meeting
+category: 深度学习
 status: published
 authors: [liu-jingwen]
 speakers: [liu-jingwen]
-tags: [例会, LLM, AI, 前沿技术]
+tags:
+  - LLM
+  - AI
+  - 前沿技术
 heldAt: 2026-04-25T16:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

@@ -4,9 +4,13 @@ id: rpc-and-threads-mit
 title: "MIT 6.824 分布式系统课程总结：RPC与线程（RPC and Threads）"
 summary: "掌握透明、高效的远程过程调用机制构建方法，理解线程对分布式系统并发支持的核心作用。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["分布式系统", "RPC", "并发"]
+tags:
+  - 分布式系统
+  - RPC
+  - 并发
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -526,4 +530,4 @@ RPC 和线程是分布式系统的“基础设施积木”：RPC 解决了“跨
 
 ## 作者
 
-张鸿昊。本文来源于 DistributedSystem-Notes 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文来源于 DistributedSystem-Notes 学习笔记。

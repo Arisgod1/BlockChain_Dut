@@ -4,10 +4,15 @@ id: cloud-native-containers-meeting
 title: 第八次例会：云原生与容器部署
 summary: 张鸿昊主讲云原生与容器部署，介绍 Docker 的基础概念和使用方式。
 type: meeting
+category: 后端
 status: published
 authors: [zhang-honghao]
 speakers: [zhang-honghao]
-tags: [例会, 云原生, Docker, 容器, 部署]
+tags:
+  - Docker
+  - 容器
+  - 云原生
+  - 部署
 heldAt: 2025-12-21T19:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

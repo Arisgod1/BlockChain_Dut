@@ -4,10 +4,14 @@ id: ai-workflow-building
 title: AI 工作流搭建
 summary: 赵舒阳主讲 AI 工作流搭建，介绍如何组织模型、工具与任务步骤。
 type: meeting
+category: Agent 开发
 status: published
 authors: [zhao-shuyang]
 speakers: [zhao-shuyang]
-tags: [例会, AI, Agent, 工作流]
+tags:
+  - AI
+  - Agent
+  - 工作流
 heldAt: 2026-05-24T16:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

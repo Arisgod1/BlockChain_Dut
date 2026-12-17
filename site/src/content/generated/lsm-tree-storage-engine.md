@@ -4,9 +4,12 @@ id: lsm-tree-storage-engine
 title: "《The Log-Structured Merge-Tree》深度讲解"
 summary: "读路径更复杂（查多层）、有写放大（数据多次搬运）、空间放大（旧版本暂存）。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["分布式系统", "数据库", "存储"]
+tags:
+  - 数据库
+  - 存储引擎
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -347,4 +350,4 @@ Compaction 是 LSM 系统最大的工程挑战：
 
 ## 作者
 
-张鸿昊。本文摘自 DistributedPaperLearnNotes 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文摘自 DistributedPaperLearnNotes 学习笔记。

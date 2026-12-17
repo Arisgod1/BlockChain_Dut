@@ -4,10 +4,13 @@ id: neural-network-building
 title: 神经网络搭建
 summary: 甄诚主讲神经网络搭建，结合例会资料说明模型结构与实现过程。
 type: meeting
+category: 深度学习
 status: published
 authors: [zhen-cheng]
 speakers: [zhen-cheng]
-tags: [例会, 神经网络, 深度学习]
+tags:
+  - 神经网络
+  - 模型搭建
 heldAt: 2026-04-18T16:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

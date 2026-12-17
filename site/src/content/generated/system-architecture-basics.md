@@ -4,6 +4,7 @@ id: system-architecture-basics
 title: 把系统搭得能扩展
 summary: 协议与实现分离、薄核心、合理分层、横切关注、可演进的架构原则与反模式。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi
