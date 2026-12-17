@@ -15,8 +15,17 @@ test('home page contract and accessibility', async ({ page }) => {
   await expect(page.getByText('最近更新', { exact: true })).toBeVisible();
   await expect(page.getByText('内容', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /知识库介绍/ })).toHaveAttribute('href', /\/projects\/blockchain-dut-knowledge-base\/$/);
+  const sectionOrder = await page.locator('main > .research-desk, main > .group-intro, main > .split-sections, main > .section-block, main > .map-section').evaluateAll((nodes) => nodes.map((node) => ['research-desk', 'group-intro', 'split-sections', 'section-block', 'map-section'].find((name) => node.classList.contains(name))));
+  expect(sectionOrder).toEqual(['research-desk', 'group-intro', 'split-sections', 'section-block', 'map-section']);
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test('home page caps long list previews', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.section-block .entry-list > li')).toHaveCount(4);
+  await expect(page.locator('.map-section .entry-list > li')).toHaveCount(6);
+  await expect(page.locator('.map-section .section-heading a')).toHaveAttribute('href', /\/tracks\/$/);
 });
 
 test('knowledge base intro exposes the repository link', async ({ page }) => {
