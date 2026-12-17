@@ -4,7 +4,7 @@ id: shardingsphere-jdbc-query-execution
 title: "执行分组、连接管理与线程模型：物理 SQL 怎样真正发出去"
 summary: "本篇从 ExecutionUnit 出发，追到真实 PreparedStatement.executeQuery 与 QueryResult。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["Java", "数据库", "分库分表"]
 publishedAt: 2026-11-25

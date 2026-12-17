@@ -4,7 +4,7 @@ id: distributed-transaction-design
 title: "分布式事务"
 summary: "在微服务架构下，原本在一个服务内闭环的简单操作变成了需要多个不同服务协作完成的复杂操作。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["分布式系统", "数据库", "分布式事务"]
 publishedAt: 2026-11-25

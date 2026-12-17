@@ -4,7 +4,7 @@ id: caffeine-window-tinylfu
 title: "06｜W-TinyLFU：窗口、分段 LRU 与频率准入"
 summary: "容量分区、访问顺序和频率估计共同决定驻留，不能概括成“就是 LFU”。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["Java", "缓存", "并发"]
 publishedAt: 2026-11-25

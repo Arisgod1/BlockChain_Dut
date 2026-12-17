@@ -4,7 +4,7 @@ id: canal-cdc-client-ack
 title: "客户端订阅协议与 Get/Ack/Rollback 全流程 —— 源码全流程解析"
 summary: "看清 batchId、cursor、EventStore 三者在“至少一次投递（at-least-once）”语义下是如何协同工作的。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["数据库", "CDC", "Canal"]
 publishedAt: 2026-11-25
