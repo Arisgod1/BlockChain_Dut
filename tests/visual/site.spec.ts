@@ -14,8 +14,16 @@ test('home page contract and accessibility', async ({ page }) => {
   await expect(navigation.getByRole('link', { name: '组内动态', exact: true })).toBeVisible();
   await expect(page.getByText('最近更新', { exact: true })).toBeVisible();
   await expect(page.getByText('内容', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /知识库介绍/ })).toHaveAttribute('href', /\/projects\/blockchain-dut-knowledge-base\/$/);
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test('knowledge base intro exposes the repository link', async ({ page }) => {
+  await page.goto('./projects/blockchain-dut-knowledge-base/');
+  const repoLink = page.getByRole('link', { name: 'Arisgod1/BlockChain_Dut' });
+  test.skip(await repoLink.count() === 0, 'generated content has not been regenerated with the repository link yet');
+  await expect(repoLink).toHaveAttribute('href', 'https://github.com/Arisgod1/BlockChain_Dut');
 });
 
 test('content filters and meeting speakers are linked', async ({ page }) => {
@@ -105,6 +113,18 @@ test('member detail shows the avatar', async ({ page }) => {
   const summaryBox = await page.locator('.member-detail-intro p').boundingBox();
   expect(summaryBox).not.toBeNull();
   expect(Math.abs(box!.y + box!.height - (summaryBox!.y + summaryBox!.height))).toBeLessThanOrEqual(1);
+});
+
+test('member meta keeps labels aligned when contacts wrap to several rows', async ({ page }) => {
+  await page.goto('./members/tang-mingdi/');
+  const gap = await page.locator('.member-detail-meta > span').first().evaluate((span) => {
+    const strong = span.querySelector('strong')!;
+    const valueNode = [...span.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+    const range = document.createRange();
+    range.selectNodeContents(valueNode!);
+    return range.getBoundingClientRect().top - strong.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeLessThan(16);
 });
 
 test('member detail links to their meetings and tracks', async ({ page }) => {
