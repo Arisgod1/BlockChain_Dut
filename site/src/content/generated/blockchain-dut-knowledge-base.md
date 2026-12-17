@@ -8,7 +8,7 @@ status: published
 authors: [tang-mingdi]
 tags: [知识库, Astro, TypeScript, 自动化, 开源, 工程实践, 学生项目]
 createdAt: 2026-07-17T21:00:29+08:00
-updatedAt: 2026-09-04
+updatedAt: 2026-12-17
 cover: null
 media: []
 references:
@@ -43,6 +43,8 @@ references:
 ---
 
 ## 背景
+
+仓库地址：[Arisgod1/BlockChain_Dut](https://github.com/Arisgod1/BlockChain_Dut)。
 
 组内资料需要持续增加，也需要在每次更新后保护已有页面、搜索、图片和历史链接。这个仓库把内容事实源、展示网站、维护 Skill、生成器和 CI/CD 放在同一套可追溯流程中。
 
