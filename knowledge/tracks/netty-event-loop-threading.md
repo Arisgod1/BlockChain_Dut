@@ -4,7 +4,7 @@ id: netty-event-loop-threading
 title: "Netty 线程模型与并发安全设计总结"
 summary: "Netty 的核心设计哲学：通过线程绑定消除并发，而非通过锁协调并发。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["Java", "Netty", "并发"]
 publishedAt: 2026-11-25

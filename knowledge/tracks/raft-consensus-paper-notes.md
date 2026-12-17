@@ -4,7 +4,7 @@ id: raft-consensus-paper-notes
 title: "Raft 共识算法论文笔记"
 summary: "Raft 将共识算法主要分解为三个子问题：领导者选举、日志复制和安全性。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["分布式系统", "Raft"]
 publishedAt: 2026-11-25

@@ -4,7 +4,7 @@ id: rate-limiting-and-circuit-breaking
 title: "限流降级熔断架构设计文档"
 summary: "控制进入系统的请求速率，拒绝超出容量的请求。主动放弃部分非核心功能，保障核心业务可用。"
 type: track
-status: draft
+status: published
 authors: [zhang-honghao]
 tags: ["后端", "微服务", "稳定性"]
 publishedAt: 2026-11-25
