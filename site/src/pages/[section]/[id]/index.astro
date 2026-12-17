@@ -21,7 +21,7 @@ const memberTracks = memberId ? publicEntries.filter((item) => item.data.type ==
 const referenceHref = (url: string) => url.startsWith('/') ? withBase(url) : url;
 ---
 <BaseLayout title={`${entry.data.title}｜区块链组知识库`} description={entry.data.summary}>
-  <article class="article-shell" data-pagefind-body>
+  <article class={`article-shell${entry.data.type === 'member' ? ' member-detail' : ''}`} data-pagefind-body>
     <header class="article-header">
       <div class="article-meta">{entryCategory(entry) && <span>{entryCategory(entry)}</span>}<span>{labels[entry.data.type]}</span><time datetime={publicDate(entry).toISOString()}>{entry.data.type === 'meeting' ? '例会时间' : entry.data.type === 'project' ? '创建于' : '发布于'} {dateText(publicDate(entry))}</time><span>更新于 {dateText(entry.data.updatedAt)}</span>{entry.data.status === 'archived' && <span class="status archived">已归档</span>}</div>
       {entry.data.type === 'member' ? (
