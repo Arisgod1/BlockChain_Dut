@@ -4,12 +4,14 @@ id: code-engineering-basics
 title: 写代码的小规矩
 summary: 命名、错误处理、文件组织、批量处理、调试清理等写代码时立刻能少踩坑的小习惯。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi
 tags:
   - 代码风格
   - 错误处理
+  - 文件组织
 publishedAt: 2026-09-04
 updatedAt: 2026-09-04
 cover: null

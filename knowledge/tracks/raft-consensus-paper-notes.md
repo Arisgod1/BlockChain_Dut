@@ -4,9 +4,13 @@ id: raft-consensus-paper-notes
 title: "Raft 共识算法论文笔记"
 summary: "Raft 将共识算法主要分解为三个子问题：领导者选举、日志复制和安全性。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["分布式系统", "Raft"]
+tags:
+  - 分布式系统
+  - 共识算法
+  - Raft
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -607,4 +611,4 @@ Raft 的目标是要实现线性化语义（每次操作立即执行，在调用
 
 ## 作者
 
-张鸿昊。本文来源于 RaftByJava 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文来源于 RaftByJava 学习笔记。

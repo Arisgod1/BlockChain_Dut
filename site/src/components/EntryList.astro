@@ -1,16 +1,17 @@
 ---
 import type { KnowledgeEntry } from '../lib/content';
-import { dateText, entryPath, labels, publicDate } from '../lib/content';
+import { dateText, entryCategory, entryPath, labels, publicDate } from '../lib/content';
 const { entries, empty = '目前还没有已发布内容。', members = [] } = Astro.props as { entries: KnowledgeEntry[]; empty?: string; members?: KnowledgeEntry[] };
 const memberById = new Map(members.map((entry) => [entry.data.id, entry]));
 ---
 {entries.length ? (
   <ol class="entry-list">
     {entries.map((entry) => (
-      <li data-filter-item data-tags={entry.data.tags.join('|')} data-year={String(publicDate(entry).getFullYear())} data-timestamp={String(publicDate(entry).getTime())} data-search-text={`${entry.data.title} ${entry.data.summary} ${entry.data.tags.join(' ')} ${entry.data.type === 'meeting' ? entry.data.speakers.map((id) => memberById.get(id)?.data.title ?? '').join(' ') : ''}`}>
+      <li data-filter-item data-category={entryCategory(entry)} data-tags={entry.data.tags.join('|')} data-year={String(publicDate(entry).getFullYear())} data-timestamp={String(publicDate(entry).getTime())} data-search-text={`${entry.data.title} ${entry.data.summary} ${entry.data.tags.join(' ')} ${entryCategory(entry)} ${entry.data.type === 'meeting' ? entry.data.speakers.map((id) => memberById.get(id)?.data.title ?? '').join(' ') : ''}`}>
         <a class="entry-link" href={entryPath(entry)}>
           <span class="entry-main"><strong>{entry.data.title}</strong><span>{entry.data.summary}</span></span>
           <span class="entry-meta">
+            {entryCategory(entry) && <span class="entry-category">{entryCategory(entry)}</span>}
             <span>{labels[entry.data.type]}</span><time datetime={publicDate(entry).toISOString()}>{dateText(publicDate(entry))}</time>
             {entry.data.status === 'archived' && <span class="status archived">已归档</span>}
           </span>

@@ -4,6 +4,7 @@ id: example-meeting-2026-07-17
 title: 示例例会记录
 summary: 本文只演示例会时间、主讲人和资料来源的写法，不记录真实会议内容。
 type: meeting
+category: 工程基础
 status: draft
 authors:
   - member-example

@@ -4,6 +4,7 @@ id: meeting-yyyy-mm-dd-topic
 title: 请填写例会主题
 summary: 请概括本次例会讨论的主题、内容或相关资料。
 type: meeting
+category: replace-with-category
 status: draft
 authors:
   - member-public-id

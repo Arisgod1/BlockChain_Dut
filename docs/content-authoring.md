@@ -32,6 +32,7 @@ id: example-entry
 title: 示例标题
 summary: 一到两句话说明本文解决什么问题，不重复标题。
 type: track
+category: 后端 # 技术方向与例会必填
 status: draft
 authors:
   - member-example
@@ -54,8 +55,9 @@ references: []
 - `type`：必须与所在目录匹配。
 - `status`：`draft | published | archived`。`draft` 不公开；`published` 公开；`archived` 仍公开但显示明确归档标记。
 - `authors`：引用 `knowledge/members/` 中的成员 ID；不允许凭空推断作者。
-- `tags`：建议 1–5 个，使用现有标签表，避免同义词重复。
-- `updatedAt`：所有类型必填的 ISO 日期 `YYYY-MM-DD`，修改正文时同步更新。
+- `category`：仅技术方向（`track`）和例会（`meeting`）必填的一级大分类，只允许 `前端`、`后端`、`深度学习`、`游戏客户端`、`Agent 开发`、`工程基础` 之一；每篇只选一个最接近的主方向。
+- `tags`：建议 1–5 个，作为 `category` 下的子标签细化主题；使用现有标签表，避免同义词重复，不要重复 `category` 或出现重复标签。
+- `updatedAt`：所有类型必填的 ISO 日期 `YYYY-MM-DD`，仅正文内容发生实质修改时更新；分类、标签、链接格式或迁移整理等不改变内容含义的调整保持原日期。
 - `publishedAt`：仅非例会类型必填。例会禁止使用该旧字段，只使用 `heldAt`。
 - `cover`：无封面写 `null`；有封面时使用从 `knowledge/` 起算的绝对内容路径。
 - `media`：登记正文使用的每张图片，规则见 `docs/image-guidelines.md`。
@@ -77,19 +79,20 @@ references:
 
 ### 技术方向
 
-固定顺序：内容、作者。“内容”可按主题自行增加三级标题，分类使用开放的 `tags`；相关项目、例会和文章统一写入 `references`。
+固定顺序：内容、作者。“内容”可按主题自行增加三级标题；一级大分类写入 `category`，子标签写入 `tags`（如 `后端` 下的 `分布式系统`、`数据库`、`并发`）。作者段落中的成员姓名必须链接到站内成员页，如 `- [成员名](/members/<member-id>/)`。相关项目、例会和文章统一写入 `references`。
 
 ### 例会记录
 
 额外字段：
 
 ```yaml
+category: 后端
 speakers:
   - member-example
 heldAt: 2026-07-17T19:00:00+08:00
 ```
 
-`heldAt` 是准确的例会日期与时间，也是例会列表的筛选和排序依据。`speakers` 必须引用已发布成员 ID，页面会链接到成员详情。正文只写内容，资料统一写入 `references`。
+`category` 与 `tags` 的规则同技术方向。`heldAt` 是准确的例会日期与时间，也是例会列表的筛选和排序依据。`speakers` 必须引用 `knowledge/members/` 中的成员 ID，页面会链接到成员详情。正文只写内容，资料统一写入 `references`。
 
 ### 项目
 
@@ -125,4 +128,4 @@ contacts:
 3. 是否误放了草稿、私人信息、密钥或内部 URL。
 4. 每张图片是否具有 alt、来源、版权状态和正确尺寸。
 5. 内部链接是否可解析，正文是否包含空标题或占位符。
-6. `updatedAt` 是否反映本次修改。
+6. `updatedAt` 是否仅在正文实质修改时更新。

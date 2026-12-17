@@ -4,6 +4,7 @@ id: system-evolution-basics
 title: 让系统可以慢慢长大
 summary: 长期演进项目的 Schema 演进、状态机、归档与删除规范。
 type: track
+category: 工程基础
 status: published
 authors:
   - tang-mingdi

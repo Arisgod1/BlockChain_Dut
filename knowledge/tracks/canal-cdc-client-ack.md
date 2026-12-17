@@ -4,9 +4,13 @@ id: canal-cdc-client-ack
 title: "客户端订阅协议与 Get/Ack/Rollback 全流程 —— 源码全流程解析"
 summary: "看清 batchId、cursor、EventStore 三者在“至少一次投递（at-least-once）”语义下是如何协同工作的。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["数据库", "CDC", "Canal"]
+tags:
+  - 数据库
+  - CDC
+  - Canal
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -345,4 +349,4 @@ public Message get(ClientIdentity clientIdentity, int batchSize, Long timeout, T
 
 ## 作者
 
-张鸿昊。本文摘自 RaftByJava 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文摘自 RaftByJava 学习笔记。

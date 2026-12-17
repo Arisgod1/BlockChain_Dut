@@ -4,10 +4,14 @@ id: coder-skills-meeting
 title: 第四次例会：Coder 技巧
 summary: 唐明迪主讲开发环境、终端、常用工具和技术学习方法等编程实践技巧。
 type: meeting
+category: 工程基础
 status: published
 authors: [tang-mingdi]
 speakers: [tang-mingdi]
-tags: [例会, 编程技巧, 开发工具, 学习方法]
+tags:
+  - 开发环境
+  - 终端
+  - 学习方法
 heldAt: 2025-11-02T18:30:00+08:00
 updatedAt: 2026-07-18
 cover: null

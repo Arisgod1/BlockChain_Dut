@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 export const contentTypes = ['group', 'track', 'meeting', 'project', 'member', 'recruitment'] as const;
 export const statuses = ['draft', 'published', 'archived'] as const;
+export const contentCategories = ['前端', '后端', '深度学习', '游戏客户端', 'Agent 开发', '工程基础'] as const;
+const categorySchema = z.enum(contentCategories);
 
 export const mediaSchema = z.object({
   path: z.string().startsWith('/assets/'),
@@ -44,9 +46,10 @@ export const contactSchema = z.object({
 }).strict();
 
 export const contentSchema = z.discriminatedUnion('type', [
-  common.extend({ type: z.literal('meeting'), speakers: z.array(z.string()).min(1), heldAt: z.coerce.date() }),
+  // Optional here so main's generated content stays valid until the next release regenerates it; check requires it on sources.
+  common.extend({ type: z.literal('meeting'), category: categorySchema.optional(), speakers: z.array(z.string()).min(1), heldAt: z.coerce.date() }),
   publishable.extend({ type: z.literal('group') }),
-  publishable.extend({ type: z.literal('track') }),
+  publishable.extend({ type: z.literal('track'), category: categorySchema.optional() }),
   common.extend({ type: z.literal('project'), createdAt: z.coerce.date() }),
   publishable.extend({ type: z.literal('member'), grade: z.string().regex(/^\d{2}$/), avatarUrl: z.string().url(), contacts: z.array(contactSchema).max(6) }),
   publishable.extend({ type: z.literal('recruitment'), contactEmail: z.string().email(), qqGroupNumber: z.string().regex(/^\d{5,14}$/) }),

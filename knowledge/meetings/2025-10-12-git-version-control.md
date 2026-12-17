@@ -4,10 +4,14 @@ id: git-version-control-meeting
 title: 第一次例会：Git 版本控制与见面会
 summary: 唐明迪主讲 Git 工作区、暂存区、版本库、常用命令和 Fork 协作流程，并介绍小组交流方式。
 type: meeting
+category: 工程基础
 status: published
 authors: [tang-mingdi]
 speakers: [tang-mingdi]
-tags: [例会, Git, 版本控制, 编程技巧]
+tags:
+  - Git
+  - 版本控制
+  - 协作流程
 heldAt: 2025-10-12T18:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

@@ -4,10 +4,12 @@ id: frontend-frameworks-meeting
 title: 第三次例会：前端框架
 summary: 马鑫蕊主讲前端框架，介绍框架如何组织界面、数据与交互逻辑。
 type: meeting
+category: 前端
 status: published
 authors: [ma-xinrui]
 speakers: [ma-xinrui]
-tags: [例会, 前端, 前端框架]
+tags:
+  - 前端框架
 heldAt: 2025-10-26T18:00:00+08:00
 updatedAt: 2026-07-18
 cover: null

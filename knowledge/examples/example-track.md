@@ -4,6 +4,7 @@ id: example-research-track
 title: 示例研究方向
 summary: 本文只演示技术方向文档的结构、链接方式和元数据写法，不包含任何真实专业知识。
 type: track
+category: 工程基础
 status: draft
 authors:
   - member-example

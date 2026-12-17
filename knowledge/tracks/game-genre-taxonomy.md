@@ -4,13 +4,14 @@ id: game-genre-taxonomy
 title: 游戏类型全景：主流品类、子分类与独立开发者适配指南
 summary: 梳理市面上基本全部游戏类型及其子分类，并从独立游戏开发者角度评估各品类的可行性与风险，给出可落地的选型框架。
 type: track
+category: 游戏客户端
 status: published
 authors:
   - wang-yida
 tags:
-  - 游戏开发
+  - 游戏类型
   - 独立游戏
-  - 类型分析
+  - 游戏设计
 publishedAt: 2026-08-23
 updatedAt: 2026-08-23
 cover: null
@@ -201,4 +202,4 @@ references:
 
 ## 作者
 
-本文由 @wang-yida 维护，内容综合公开行业资料整理，不代表任何商业结论；引用来源见文末 references。
+本文由 [王毅达](/members/wang-yida/)（@wang-yida） 维护，内容综合公开行业资料整理，不代表任何商业结论；引用来源见文末 references。

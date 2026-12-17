@@ -4,9 +4,13 @@ id: caffeine-window-tinylfu
 title: "06｜W-TinyLFU：窗口、分段 LRU 与频率准入"
 summary: "容量分区、访问顺序和频率估计共同决定驻留，不能概括成“就是 LFU”。"
 type: track
+category: 后端
 status: published
 authors: [zhang-honghao]
-tags: ["Java", "缓存", "并发"]
+tags:
+  - Java
+  - 缓存
+  - 并发
 publishedAt: 2026-11-25
 updatedAt: 2026-11-25
 cover: null
@@ -140,4 +144,4 @@ ONE_MASK 辅助统计奇数计数，修正整体 size。
 
 ## 作者
 
-张鸿昊。本文摘自 RaftByJava 学习笔记。
+[张鸿昊](/members/zhang-honghao/)。本文摘自 RaftByJava 学习笔记。
